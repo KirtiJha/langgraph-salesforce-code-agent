@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Reference - ISC-CodeConnect</title>
+    <meta name="description" content="Complete API reference and interactive explorer for ISC-CodeConnect backend service for AI-powered code generation.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/dark-theme.css">
+    
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        .api-page {
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        
+        .api-sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 280px;
+            height: calc(100vh - 80px);
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        
+        .api-content {
+            margin-left: 280px;
+            padding: 2rem;
+            max-width: calc(100vw - 280px);
+        }
+        
+        .api-nav {
+            padding: 0 1.5rem;
+        }
+        
+        .api-nav-section {
+            margin-bottom: 2rem;
+        }
+        
+        .api-nav-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-color-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .api-nav-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.875rem;
+            border-left: 2px solid transparent;
+            padding-left: 1rem;
+            margin-left: -1rem;
+            transition: all 0.2s ease;
+        }
+        
+        .api-nav-link:hover,
+        .api-nav-link.active {
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+            background: var(--primary-color-alpha);
+        }
+        
+        .api-method-filter {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .method-filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-color);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .method-filter-btn.active,
+        .method-filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .api-section {
+            margin-bottom: 3rem;
+        }
+        
+        .api-section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+        
+        .api-endpoint {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .endpoint-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: background 0.2s ease;
+        }
+        
+        .endpoint-header:hover {
+            background: var(--bg-hover);
+        }
+        
+        .endpoint-method {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .endpoint-method.get {
+            background: #10b981;
+            color: white;
+        }
+        
+        .endpoint-method.post {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .endpoint-method.put {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .endpoint-method.delete {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .endpoint-path {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--text-color);
+            flex: 1;
+        }
+        
+        .endpoint-summary {
+            color: var(--text-color-muted);
+            font-size: 0.875rem;
+        }
+        
+        .endpoint-toggle {
+            color: var(--text-color-muted);
+            transition: transform 0.2s ease;
+        }
+        
+        .endpoint-content {
+            display: none;
+            padding: 0 1.5rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-primary);
+        }
+        
+        .endpoint-section {
+            margin-bottom: 2rem;
+        }
+        
+        .endpoint-section h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+        
+        .parameters-table {
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .parameter-row {
+            display: grid;
+            grid-template-columns: 200px 100px 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .parameter-row:last-child {
+            border-bottom: none;
+        }
+        
+        .param-name {
+            font-family: var(--font-mono);
+            font-weight: 500;
+        }
+        
+        .param-name .required {
+            color: var(--error-color);
+            margin-left: 0.25rem;
+        }
+        
+        .param-type {
+            padding: 0.25rem 0.5rem;
+            background: var(--bg-hover);
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            font-family: var(--font-mono);
+            text-align: center;
+        }
+        
+        .param-description {
+            color: var(--text-color-muted);
+            font-size: 0.875rem;
+        }
+        
+        .try-it-section {
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+        
+        .try-it-form {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-color);
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .response-container {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .response-headers {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .response-status {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .response-status.success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .response-status.error {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .response-time {
+            color: var(--text-color-muted);
+            font-size: 0.875rem;
+        }
+        
+        .response-body {
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .response-body pre {
+            margin: 0;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+        
+        .code-examples {
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .code-example-tabs {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-color-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab-btn.active,
+        .tab-btn:hover {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: var(--bg-hover);
+        }
+        
+        .tab-content {
+            position: relative;
+        }
+        
+        .code-example {
+            display: none;
+            padding: 0;
+        }
+        
+        .code-example.active {
+            display: block;
+        }
+        
+        .code-example pre {
+            margin: 0;
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            overflow-x: auto;
+        }
+        
+        @media (max-width: 1024px) {
+            .api-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .api-sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .api-content {
+                margin-left: 0;
+                max-width: 100vw;
+            }
+            
+            .sidebar-toggle {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .parameter-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .response-headers {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="assets/images/logo.svg" alt="ISC-CodeConnect" class="nav-logo">
+                <span class="nav-title">ISC-CodeConnect</span>
+                <span class="nav-badge">Enterprise</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="getting-started.html" class="nav-link">Getting Started</a>
+                <a href="api.html" class="nav-link active">API</a>
+                <a href="examples.html" class="nav-link">Examples</a>
+                <a href="support.html" class="nav-link">Support</a>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="search-toggle" id="search-toggle" aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent" class="btn btn-outline" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- API Page Layout -->
+    <div class="api-page">
+        <!-- Sidebar -->
+        <aside class="api-sidebar" id="api-sidebar">
+            <nav class="api-nav">
+                <div class="api-nav-section">
+                    <div class="api-nav-title">Overview</div>
+                    <a href="#introduction" class="api-nav-link active">Introduction</a>
+                    <a href="#authentication" class="api-nav-link">Authentication</a>
+                    <a href="#rate-limits" class="api-nav-link">Rate Limits</a>
+                    <a href="#errors" class="api-nav-link">Error Handling</a>
+                </div>
+                
+                <div class="api-nav-section">
+                    <div class="api-nav-title">Endpoints</div>
+                    <a href="#generate-code" class="api-nav-link">Generate Code</a>
+                    <a href="#analyze-code" class="api-nav-link">Analyze Code</a>
+                    <a href="#generate-tests" class="api-nav-link">Generate Tests</a>
+                    <a href="#generate-docs" class="api-nav-link">Generate Documentation</a>
+                    <a href="#validate-deployment" class="api-nav-link">Validate Deployment</a>
+                </div>
+                
+                <div class="api-nav-section">
+                    <div class="api-nav-title">Resources</div>
+                    <a href="#models" class="api-nav-link">Data Models</a>
+                    <a href="#webhooks" class="api-nav-link">Webhooks</a>
+                    <a href="#sdks" class="api-nav-link">SDKs</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="api-content">
+            <!-- Introduction -->
+            <section id="introduction" class="api-section" data-aos="fade-up">
+                <h1 class="api-section-title">API Reference</h1>
+                <p class="text-large">
+                    The ISC-CodeConnect backend service provides powerful RESTful APIs for AI-powered code generation, 
+                    analysis, and deployment. These APIs are consumed by our React/Next.js frontend and can also be used 
+                    directly for custom integrations. All endpoints use REST conventions with JSON payloads.
+                </p>
+                
+                <div class="api-overview">
+                    <div class="overview-item">
+                        <h3>Base URL</h3>
+                        <code>https://api.isc-codeconnect.ibm.com/v1</code>
+                    </div>
+                    
+                    <div class="overview-item">
+                        <h3>Content Type</h3>
+                        <code>application/json</code>
+                    </div>
+                    
+                    <div class="overview-item">
+                        <h3>API Version</h3>
+                        <code>v1</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Authentication -->
+            <section id="authentication" class="api-section" data-aos="fade-up">
+                <h2 class="api-section-title">Authentication</h2>
+                <p>
+                    ISC-CodeConnect uses Bearer token authentication. Include your API key in the 
+                    Authorization header for all requests.
+                </p>
+                
+                <div id="api-auth"></div>
+            </section>
+
+            <!-- Method Filter -->
+            <div class="api-method-filter" data-aos="fade-up">
+                <button class="method-filter-btn active api-method-tab" data-method="all">All</button>
+                <button class="method-filter-btn api-method-tab" data-method="GET">GET</button>
+                <button class="method-filter-btn api-method-tab" data-method="POST">POST</button>
+                <button class="method-filter-btn api-method-tab" data-method="PUT">PUT</button>
+                <button class="method-filter-btn api-method-tab" data-method="DELETE">DELETE</button>
+            </div>
+
+            <!-- API Endpoints -->
+            <section id="api-endpoints" class="api-section" data-aos="fade-up">
+                <!-- Endpoints will be populated by JavaScript -->
+            </section>
+
+            <!-- Request Builder -->
+            <section id="request-builder" class="api-section" data-aos="fade-up">
+                <!-- Request builder will be populated by JavaScript -->
+            </section>
+
+            <!-- Data Models -->
+            <section id="models" class="api-section" data-aos="fade-up">
+                <h2 class="api-section-title">Data Models</h2>
+                
+                <div class="model-definition">
+                    <h3>CodeGenerationRequest</h3>
+                    <pre><code class="language-json">{
+  "prompt": "string",
+  "code_type": "apex_class | trigger | lwc | visualforce | flow",
+  "context": {
+    "org_metadata": "object",
+    "existing_code": "string",
+    "requirements": "string"
+  },
+  "options": {
+    "include_tests": "boolean",
+    "include_documentation": "boolean",
+    "target_api_version": "string"
+  }
+}</code></pre>
+                </div>
+                
+                <div class="model-definition">
+                    <h3>CodeGenerationResponse</h3>
+                    <pre><code class="language-json">{
+  "code": "string",
+  "language": "string",
+  "explanation": "string",
+  "test_class": "string",
+  "documentation": "string",
+  "metadata": {
+    "complexity": "Low | Medium | High",
+    "estimated_coverage": "string",
+    "best_practices_score": "number"
+  },
+  "suggestions": [
+    {
+      "type": "string",
+      "message": "string",
+      "code_example": "string"
+    }
+  ]
+}</code></pre>
+                </div>
+                
+                <div class="model-definition">
+                    <h3>CodeAnalysisResponse</h3>
+                    <pre><code class="language-json">{
+  "score": "number",
+  "issues": [
+    {
+      "type": "security | performance | best_practice",
+      "severity": "low | medium | high | critical",
+      "message": "string",
+      "line": "number",
+      "suggestion": "string"
+    }
+  ],
+  "suggestions": [
+    {
+      "type": "string",
+      "message": "string",
+      "code_example": "string"
+    }
+  ],
+  "complexity": "Low | Medium | High",
+  "security_score": "number",
+  "performance_score": "number"
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- SDKs -->
+            <section id="sdks" class="api-section" data-aos="fade-up">
+                <h2 class="api-section-title">SDKs & Libraries</h2>
+                <p>Official SDKs and community libraries for popular programming languages:</p>
+                
+                <div class="sdk-grid">
+                    <div class="sdk-card">
+                        <div class="sdk-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <h3>Python SDK</h3>
+                        <p>Official Python client library with async support</p>
+                        <pre><code class="language-bash">pip install isc-codeconnect-python</code></pre>
+                        <a href="#" class="btn btn-outline btn-sm">Documentation</a>
+                    </div>
+                    
+                    <div class="sdk-card">
+                        <div class="sdk-icon">
+                            <i class="fab fa-node-js"></i>
+                        </div>
+                        <h3>Node.js SDK</h3>
+                        <p>TypeScript-first Node.js client with full type safety</p>
+                        <pre><code class="language-bash">npm install @isc/codeconnect-js</code></pre>
+                        <a href="#" class="btn btn-outline btn-sm">Documentation</a>
+                    </div>
+                    
+                    <div class="sdk-card">
+                        <div class="sdk-icon">
+                            <i class="fab fa-java"></i>
+                        </div>
+                        <h3>Java SDK</h3>
+                        <p>Enterprise-ready Java client for Spring Boot applications</p>
+                        <pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;com.ibm.isc&lt;/groupId&gt;
+  &lt;artifactId&gt;codeconnect-java&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+                        <a href="#" class="btn btn-outline btn-sm">Documentation</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rate Limits -->
+            <section id="rate-limits" class="api-section" data-aos="fade-up">
+                <h2 class="api-section-title">Rate Limits</h2>
+                <p>
+                    API requests are rate limited to ensure fair usage and optimal performance for all users.
+                </p>
+                
+                <div class="rate-limits-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Plan</th>
+                                <th>Requests per minute</th>
+                                <th>Requests per hour</th>
+                                <th>Concurrent requests</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Free</td>
+                                <td>30</td>
+                                <td>500</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>Pro</td>
+                                <td>120</td>
+                                <td>2,000</td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td>Enterprise</td>
+                                <td>300</td>
+                                <td>10,000</td>
+                                <td>20</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="rate-limit-headers">
+                    <h3>Rate Limit Headers</h3>
+                    <p>All API responses include rate limit information in the headers:</p>
+                    <pre><code class="language-http">X-RateLimit-Limit: 120
+X-RateLimit-Remaining: 119
+X-RateLimit-Reset: 1640995200</code></pre>
+                </div>
+            </section>
+
+            <!-- Error Handling -->
+            <section id="errors" class="api-section" data-aos="fade-up">
+                <h2 class="api-section-title">Error Handling</h2>
+                <p>
+                    ISC-CodeConnect uses conventional HTTP response codes to indicate the success or failure of an API request.
+                </p>
+                
+                <div class="error-codes">
+                    <div class="error-code">
+                        <div class="error-status success">200 OK</div>
+                        <div class="error-description">Everything worked as expected</div>
+                    </div>
+                    
+                    <div class="error-code">
+                        <div class="error-status client-error">400 Bad Request</div>
+                        <div class="error-description">The request was unacceptable, often due to missing parameters</div>
+                    </div>
+                    
+                    <div class="error-code">
+                        <div class="error-status client-error">401 Unauthorized</div>
+                        <div class="error-description">No valid API key provided</div>
+                    </div>
+                    
+                    <div class="error-code">
+                        <div class="error-status client-error">402 Request Failed</div>
+                        <div class="error-description">Parameters were valid but the request failed</div>
+                    </div>
+                    
+                    <div class="error-code">
+                        <div class="error-status client-error">403 Forbidden</div>
+                        <div class="error-description">The API key doesn't have permissions to perform the request</div>
+                    </div>
+                    
+                    <div class="error-code">
+                        <div class="error-status client-error">404 Not Found</div>
+                        <div class="error-description">The requested resource doesn't exist</div>
+                    </div>
+                    
+                    <div class="error-code">
+                        <div class="error-status client-error">429 Too Many Requests</div>
+                        <div class="error-description">Too many requests hit the API too quickly</div>
+                    </div>
+                    
+                    <div class="error-code">
+                        <div class="error-status server-error">500 Server Error</div>
+                        <div class="error-description">Something went wrong on our end</div>
+                    </div>
+                </div>
+                
+                <div class="error-response-format">
+                    <h3>Error Response Format</h3>
+                    <pre><code class="language-json">{
+  "error": {
+    "type": "invalid_request_error",
+    "code": "missing_parameter",
+    "message": "The 'prompt' parameter is required",
+    "param": "prompt"
+  }
+}</code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-modal">
+            <div class="search-header">
+                <input type="text" id="search-input" placeholder="Search API documentation...">
+                <button class="search-close" id="search-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/api-explorer.js"></script>
+</body>
+</html>

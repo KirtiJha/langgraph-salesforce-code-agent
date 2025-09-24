@@ -1,0 +1,225 @@
+/* Additional styles to fix contrast issues and improve readability */
+
+/* Ensure proper contrast for all text elements */
+body {
+  /* Set a dark default background in case something overrides the main styles */
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Fix any white-on-white text issues */
+.feature-card, 
+.doc-category,
+.community-card,
+.api-panel,
+.demo-container {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Architecture section fixes */
+.architecture {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.architecture .section-title,
+.architecture .section-subtitle {
+  color: var(--text-primary) !important;
+}
+
+.architecture-content {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+/* Architecture diagram and layers */
+.arch-layer {
+  background-color: var(--arch-layer-bg) !important;
+  border: 2px solid var(--arch-layer-border) !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.arch-layer h4 {
+  color: var(--arch-heading) !important;
+}
+
+.arch-component {
+  background-color: var(--arch-component-bg) !important;
+  color: var(--arch-component-text) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+/* Architecture info panel */
+.architecture-info {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.arch-tab {
+  color: var(--text-secondary) !important;
+}
+
+.arch-tab.active {
+  color: var(--accent-blue) !important;
+  border-bottom-color: var(--accent-blue) !important;
+}
+
+.arch-content {
+  color: var(--text-primary) !important;
+}
+
+.arch-content h4 {
+  color: var(--text-primary) !important;
+}
+
+.arch-content li {
+  color: var(--text-secondary) !important;
+}
+
+.arch-content li strong {
+  color: var(--text-primary) !important;
+}
+
+/* Ensure all buttons have good contrast */
+.btn {
+  color: var(--text-primary);
+}
+
+.btn-primary {
+  background-color: var(--primary-600);
+  color: white;
+}
+
+.btn-outline {
+  border-color: var(--border-color-strong);
+  color: var(--text-primary);
+}
+
+/* Add contrast to code blocks */
+pre, code {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Improve footer readability */
+.footer {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--text-primary);
+}
+
+/* Improve section headings visibility */
+.section-title {
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+}
+
+/* Theme toggle button styles */
+.theme-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+}
+
+/* Light theme variables */
+.light-theme {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --bg-card: #ffffff;
+  --bg-nav: rgba(255, 255, 255, 0.95);
+  
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  
+  --border-color: #e5e7eb;
+  --border-color-strong: #d1d5db;
+  
+  /* Accent colors for light mode */
+  --accent-blue: #3b82f6;
+  
+  /* Architecture specific colors for light mode */
+  --arch-layer-bg: #ffffff;
+  --arch-layer-border: #e2e8f0;
+  --arch-component-bg: #f1f5f9;
+  --arch-component-text: #334155;
+  --arch-heading: #1e293b;
+}
+}
+}
+
+/* Add dark mode specific architecture variables to the root */
+:root {
+  /* Architecture specific colors for dark mode */
+  --arch-layer-bg: var(--bg-card);
+  --arch-layer-border: var(--border-color-strong);
+  --arch-component-bg: var(--bg-tertiary);
+  --arch-component-text: var(--text-primary);
+  --arch-heading: var(--text-primary);
+}
+
+/* Add focus styles for accessibility */
+a:focus, button:focus, input:focus, textarea:focus {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Improve contrast for the API explorer */
+.api-sidebar {
+  background-color: var(--bg-secondary);
+}
+
+.endpoint {
+  background-color: var(--bg-tertiary);
+}
+
+.endpoint.active {
+  background-color: var(--bg-card);
+  border-left: 3px solid var(--primary-600);
+}
+
+.api-main {
+  background-color: var(--bg-card);
+}
+
+/* Improve code editor contrast */
+.code-editor textarea {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Make sure demo code area is readable */
+#demo-code {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}

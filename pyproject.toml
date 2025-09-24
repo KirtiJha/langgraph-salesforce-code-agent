@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isc-code-connect-agent"
+version = "0.1.0"
+authors = [
+    { name = "Kirti Jha", email = "kirtijha@in.ibm.com" }
+]
+description = "Salesforce RAG API"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+packages = ["api", "src"]
+
+[tool.pytest.ini_options]
+addopts = "-v --tb=short"
+testpaths = ["tests"]
+python_files = "test_*.py"
+markers = [
+    "asyncio: mark test as requiring asyncio",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

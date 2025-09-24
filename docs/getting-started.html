@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started - ISC-CodeConnect</title>
+    <meta name="description" content="Quick start guide for ISC-CodeConnect - Backend service and React/Next.js UI for AI-powered code generation.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/dark-theme.css">
+    
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="assets/images/logo.svg" alt="ISC-CodeConnect" class="nav-logo">
+                <span class="nav-title">ISC-CodeConnect</span>
+                <span class="nav-badge">Enterprise</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="getting-started.html" class="nav-link active">Getting Started</a>
+                <a href="api.html" class="nav-link">API</a>
+                <a href="examples.html" class="nav-link">Examples</a>
+                <a href="support.html" class="nav-link">Support</a>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="search-toggle" id="search-toggle" aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent" class="btn btn-outline" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-small">
+            <div class="container">
+                <div class="hero-content" data-aos="fade-up">
+                    <h1>Getting Started</h1>
+                    <p>Get up and running with ISC-CodeConnect in minutes. Follow our step-by-step guide to start using our backend service and React/Next.js UI for AI-powered code generation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Start Guide -->
+        <section class="section">
+            <div class="container">
+                <div class="quick-start-grid">
+                    <!-- Installation -->
+                    <div class="quick-start-card" data-aos="fade-up">
+                        <div class="step-number">1</div>
+                        <h3>Backend Installation</h3>
+                        <p>Set up the ISC-CodeConnect backend service using your preferred method:</p>
+                        
+                        <div class="tab-group">
+                            <div class="tab-nav">
+                                <button class="tab active" onclick="switchTab(this, 'pip')">Python Backend</button>
+                                <button class="tab" onclick="switchTab(this, 'docker')">Docker</button>
+                                <button class="tab" onclick="switchTab(this, 'source')">Source</button>
+                            </div>
+                            
+                            <div class="tab-content">
+                                <div class="tab-panel active" data-tab="pip">
+                                    <pre><code class="language-bash"># Clone the repository
+git clone https://github.ibm.com/BPManagementTools/isc-code-connect-agent.git
+
+# Install dependencies
+cd isc-code-connect-agent
+pip install -r requirements.txt
+
+# Start the backend service
+python run_assistant.py</code></pre>
+                                </div>
+                                
+                                <div class="tab-panel" data-tab="docker">
+                                    <pre><code class="language-bash"># Pull the Docker image
+docker pull ibm/isc-code-connect:latest
+
+# Run the container
+docker run -p 8000:8000 ibm/isc-code-connect:latest</code></pre>
+                                </div>
+                                
+                                <div class="tab-panel" data-tab="source">
+                                    <pre><code class="language-bash"># Clone the repository
+git clone https://github.ibm.com/BPManagementTools/isc-code-connect-agent.git
+
+# Install dependencies
+cd isc-code-connect-agent
+pip install -r requirements.txt
+
+# Run the application
+python run_assistant.py</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Frontend Installation -->
+                    <div class="quick-start-card" data-aos="fade-up" data-aos-delay="50">
+                        <div class="step-number">2</div>
+                        <h3>Frontend Installation</h3>
+                        <p>Set up the ISC-CodeConnect React/Next.js frontend:</p>
+                        
+                        <div class="tab-group">
+                            <div class="tab-nav">
+                                <button class="tab active" onclick="switchTab(this, 'nextjs')">Next.js Setup</button>
+                                <button class="tab" onclick="switchTab(this, 'docker-frontend')">Docker</button>
+                            </div>
+                            
+                            <div class="tab-content">
+                                <div class="tab-panel active" data-tab="nextjs">
+                                    <pre><code class="language-bash"># Navigate to the frontend directory
+cd frontend
+
+# Install dependencies
+npm install
+
+# Configure environment variables
+cp .env.example .env.local
+# Edit .env.local with your backend service URL
+
+# Start the development server
+npm run dev</code></pre>
+                                </div>
+                                
+                                <div class="tab-panel" data-tab="docker-frontend">
+                                    <pre><code class="language-bash"># Build and run the frontend Docker container
+docker build -t isc-code-connect-frontend ./frontend
+docker run -p 3000:3000 -e BACKEND_URL=http://localhost:8000 isc-code-connect-frontend</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuration -->
+                    <div class="quick-start-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="step-number">3</div>
+                        <h3>Configuration</h3>
+                        <p>Configure your environment and API keys:</p>
+                        
+                        <div class="config-steps">
+                            <div class="config-step">
+                                <h4><i class="fas fa-key"></i> API Keys</h4>
+                                <pre><code class="language-bash"># Set your IBM WatsonX API key
+export WATSONX_API_KEY=your_api_key_here
+
+# Set your Salesforce credentials
+export SF_USERNAME=your_sf_username
+export SF_PASSWORD=your_sf_password
+export SF_TOKEN=your_sf_security_token</code></pre>
+                            </div>
+                            
+                            <div class="config-step">
+                                <h4><i class="fas fa-database"></i> Vector Database</h4>
+                                <pre><code class="language-bash"># Configure Milvus connection
+export MILVUS_HOST=localhost
+export MILVUS_PORT=19530
+export MILVUS_DB_NAME=isc_codebase</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- First Request -->
+                    <div class="quick-start-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="step-number">4</div>
+                        <h3>Using the API Directly</h3>
+                        <p>While the React/Next.js UI provides a complete user experience, you can also make direct API calls to the backend service:</p>
+                        
+                        <div class="request-example">
+                            <div class="request-tabs">
+                                <button class="tab active" onclick="switchRequestTab(this, 'curl')">cURL</button>
+                                <button class="tab" onclick="switchRequestTab(this, 'python')">Python</button>
+                                <button class="tab" onclick="switchRequestTab(this, 'js')">JavaScript</button>
+                            </div>
+                            
+                            <div class="request-content">
+                                <div class="request-panel active" data-request="curl">
+                                    <pre><code class="language-bash">curl -X POST "http://localhost:8000/api/v1/generate/code" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "prompt": "Create an Apex class to manage Account records with CRUD operations",
+    "code_type": "apex_class",
+    "context": {
+      "requirements": "Include validation and error handling"
+    }
+  }'</code></pre>
+                                </div>
+                                
+                                <div class="request-panel" data-request="python">
+                                    <pre><code class="language-python">import requests
+
+url = "http://localhost:8000/api/v1/generate/code"
+headers = {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer YOUR_API_KEY"
+}
+data = {
+    "prompt": "Create an Apex class to manage Account records with CRUD operations",
+    "code_type": "apex_class",
+    "context": {
+        "requirements": "Include validation and error handling"
+    }
+}
+
+response = requests.post(url, headers=headers, json=data)
+result = response.json()
+print(result["code"])</code></pre>
+                                </div>
+                                
+                                <div class="request-panel" data-request="cli">
+                                    <pre><code class="language-bash"># Generate code using the CLI
+isc-connect generate \
+  --prompt "Create an Apex class to manage Account records with CRUD operations" \
+  --type apex_class \
+  --output AccountManager.cls
+
+# View the generated code
+cat AccountManager.cls</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prerequisites -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Prerequisites</h2>
+                    <p>Before you begin, make sure you have the following requirements:</p>
+                </div>
+                
+                <div class="prerequisites-grid">
+                    <div class="prerequisite-card" data-aos="fade-up">
+                        <div class="prereq-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <h3>Python 3.8+</h3>
+                        <p>ISC-CodeConnect requires Python 3.8 or higher</p>
+                        <a href="https://python.org/downloads/" class="btn btn-outline btn-sm" target="_blank">
+                            Download Python
+                        </a>
+                    </div>
+                    
+                    <div class="prerequisite-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="prereq-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h3>IBM WatsonX Account</h3>
+                        <p>Access to IBM WatsonX for AI model inference</p>
+                        <a href="https://www.ibm.com/watsonx" class="btn btn-outline btn-sm" target="_blank">
+                            Get WatsonX
+                        </a>
+                    </div>
+                    
+                    <div class="prerequisite-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="prereq-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Vector Database</h3>
+                        <p>Milvus instance for code embeddings (optional)</p>
+                        <a href="https://milvus.io/docs/install_standalone-docker.md" class="btn btn-outline btn-sm" target="_blank">
+                            Install Milvus
+                        </a>
+                    </div>
+                    
+                    <div class="prerequisite-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="prereq-icon">
+                            <i class="fab fa-salesforce"></i>
+                        </div>
+                        <h3>Salesforce Org</h3>
+                        <p>Access to a Salesforce org for deployment</p>
+                        <a href="https://developer.salesforce.com/signup" class="btn btn-outline btn-sm" target="_blank">
+                            Get Developer Org
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configuration Guide -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Configuration Guide</h2>
+                    <p>Detailed configuration options for different deployment scenarios</p>
+                </div>
+                
+                <div class="config-guide">
+                    <div class="config-section" data-aos="fade-up">
+                        <h3>Environment Variables</h3>
+                        <p>Configure ISC-CodeConnect using environment variables:</p>
+                        
+                        <div class="env-vars">
+                            <div class="env-var">
+                                <code>WATSONX_API_KEY</code>
+                                <span class="required">Required</span>
+                                <p>Your IBM WatsonX API key for AI model access</p>
+                            </div>
+                            
+                            <div class="env-var">
+                                <code>WATSONX_PROJECT_ID</code>
+                                <span class="required">Required</span>
+                                <p>WatsonX project ID for your workspace</p>
+                            </div>
+                            
+                            <div class="env-var">
+                                <code>MILVUS_HOST</code>
+                                <span class="optional">Optional</span>
+                                <p>Milvus database host (default: localhost)</p>
+                            </div>
+                            
+                            <div class="env-var">
+                                <code>MILVUS_PORT</code>
+                                <span class="optional">Optional</span>
+                                <p>Milvus database port (default: 19530)</p>
+                            </div>
+                            
+                            <div class="env-var">
+                                <code>LOG_LEVEL</code>
+                                <span class="optional">Optional</span>
+                                <p>Logging level (default: INFO)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="config-section" data-aos="fade-up" data-aos-delay="100">
+                        <h3>Configuration File</h3>
+                        <p>Alternative configuration using a YAML file:</p>
+                        
+                        <pre><code class="language-yaml"># config.yml
+watsonx:
+  api_key: "${WATSONX_API_KEY}"
+  project_id: "${WATSONX_PROJECT_ID}"
+  base_url: "https://us-south.ml.cloud.ibm.com"
+
+milvus:
+  host: "localhost"
+  port: 19530
+  db_name: "isc_codebase"
+  
+salesforce:
+  username: "${SF_USERNAME}"
+  password: "${SF_PASSWORD}"
+  security_token: "${SF_TOKEN}"
+  domain: "login"  # or "test" for sandbox
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Steps -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Next Steps</h2>
+                    <p>Now that you have ISC-CodeConnect running, here's what you can do next:</p>
+                </div>
+                
+                <div class="next-steps-grid">
+                    <div class="next-step-card" data-aos="fade-up">
+                        <div class="step-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Explore Examples</h3>
+                        <p>Check out our comprehensive examples and use cases</p>
+                        <a href="examples.html" class="btn btn-primary">
+                            View Examples
+                        </a>
+                    </div>
+                    
+                    <div class="next-step-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="step-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>API Documentation</h3>
+                        <p>Dive deep into the API reference and interactive explorer</p>
+                        <a href="api.html" class="btn btn-primary">
+                            API Docs
+                        </a>
+                    </div>
+                    
+                    <div class="next-step-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="step-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Join Community</h3>
+                        <p>Connect with other developers and get support</p>
+                        <a href="community.html" class="btn btn-primary">
+                            Community
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Common Issues</h2>
+                    <p>Solutions to frequently encountered problems</p>
+                </div>
+                
+                <div class="troubleshooting-accordion">
+                    <div class="accordion-item" data-aos="fade-up">
+                        <div class="accordion-header">
+                            <h3>API Key Authentication Error</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Problem:</strong> Getting 401 Unauthorized errors when making API requests.</p>
+                            <p><strong>Solution:</strong></p>
+                            <ol>
+                                <li>Verify your WatsonX API key is correct</li>
+                                <li>Check that the API key has proper permissions</li>
+                                <li>Ensure the Authorization header is properly formatted</li>
+                            </ol>
+                            <pre><code class="language-bash"># Check your API key
+echo $WATSONX_API_KEY
+
+# Test authentication
+curl -H "Authorization: Bearer $WATSONX_API_KEY" \
+  https://us-south.ml.cloud.ibm.com/ml/v4/deployments</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="accordion-header">
+                            <h3>Milvus Connection Failed</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Problem:</strong> Cannot connect to Milvus vector database.</p>
+                            <p><strong>Solution:</strong></p>
+                            <ol>
+                                <li>Check if Milvus is running: <code>docker ps | grep milvus</code></li>
+                                <li>Verify connection settings in your configuration</li>
+                                <li>Test connection manually</li>
+                            </ol>
+                            <pre><code class="language-python"># Test Milvus connection
+from pymilvus import connections
+
+connections.connect(
+    alias="default",
+    host="localhost",
+    port="19530"
+)
+print("Milvus connection successful!")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="accordion-header">
+                            <h3>Code Generation Timeout</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p><strong>Problem:</strong> Code generation requests are timing out.</p>
+                            <p><strong>Solution:</strong></p>
+                            <ol>
+                                <li>Increase the timeout value in your client</li>
+                                <li>Break down complex prompts into smaller requests</li>
+                                <li>Check WatsonX service status</li>
+                            </ol>
+                            <pre><code class="language-python"># Increase timeout in Python requests
+import requests
+
+response = requests.post(
+    url,
+    json=data,
+    timeout=120  # 2 minutes
+)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="assets/images/logo-white.svg" alt="ISC-CodeConnect" class="footer-logo">
+                        <span class="footer-title">ISC-CodeConnect</span>
+                    </div>
+                    <p class="footer-description">
+                        Enterprise-grade AI-powered code generation for Salesforce development.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Documentation</h4>
+                    <ul class="footer-links">
+                        <li><a href="getting-started.html">Getting Started</a></li>
+                        <li><a href="api.html">API Reference</a></li>
+                        <li><a href="examples.html">Examples</a></li>
+                        <li><a href="configuration.html">Configuration</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent" target="_blank">GitHub</a></li>
+                        <li><a href="support.html">Support</a></li>
+                        <li><a href="contributing.html">Contributing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 IBM. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-modal">
+            <div class="search-header">
+                <input type="text" id="search-input" placeholder="Search documentation...">
+                <button class="search-close" id="search-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    
+    <script>
+        // Page-specific JavaScript
+        function switchTab(button, tabName) {
+            const container = button.closest('.tab-group');
+            const tabs = container.querySelectorAll('.tab');
+            const panels = container.querySelectorAll('.tab-panel');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            panels.forEach(panel => panel.classList.remove('active'));
+            
+            button.classList.add('active');
+            container.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+        }
+        
+        function switchRequestTab(button, tabName) {
+            const container = button.closest('.request-example');
+            const tabs = container.querySelectorAll('.tab');
+            const panels = container.querySelectorAll('.request-panel');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            panels.forEach(panel => panel.classList.remove('active'));
+            
+            button.classList.add('active');
+            container.querySelector(`[data-request="${tabName}"]`).classList.add('active');
+        }
+    </script>
+</body>
+</html>

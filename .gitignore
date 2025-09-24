@@ -1,0 +1,11 @@
+frontend
+venv
+__pycache__/
+agent
+.idea
+.env
+auto-agent
+.sfdx
+react-agent
+auto_agent.py
+isc-code-connect-ui-dev

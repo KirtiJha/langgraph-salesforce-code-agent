@@ -1,0 +1,61 @@
+# GitHub Pages Configuration for ISC-CodeConnect
+title: "ISC-CodeConnect Documentation"
+description: "AI-powered Salesforce development assistant with multi-agent RAG capabilities"
+url: "https://pages.github.ibm.com"
+baseurl: "/BPManagementTools/isc-code-connect-agent"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+sass:
+  sass_dir: assets/css
+  style: compressed
+
+# Exclude files from processing
+exclude:
+  - README.md
+  - LICENSE
+  - node_modules/
+  - package.json
+  - package-lock.json
+  - .gitignore
+
+# Include files
+include:
+  - _headers
+  - _redirects
+
+# SEO and social
+author: "IBM BPManagementTools Team"
+twitter:
+  username: IBM
+social:
+  name: ISC-CodeConnect
+  links:
+    - https://github.ibm.com/BPManagementTools/isc-code-connect-agent
+
+# GitHub Pages settings
+github:
+  repository_name: isc-code-connect-agent
+  repository_url: https://github.ibm.com/BPManagementTools/isc-code-connect-agent
+
+# Enable plugins
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Navigation structure
+navigation:
+  - title: Home
+    url: /
+  - title: Getting Started
+    url: /getting-started.html
+  - title: API
+    url: /api.html
+  - title: Examples
+    url: /examples.html
+  - title: Contributing
+    url: /contributing.html
+  - title: Support
+    url: /support.html

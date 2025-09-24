@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contributing - ISC-CodeConnect Documentation</title>
+    <meta name="description" content="Contribute to ISC-CodeConnect backend service and React/Next.js UI and join our community">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/dark-theme.css">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="assets/img/logo.svg" alt="ISC-CodeConnect" class="nav-logo">
+                <span class="nav-title">ISC-CodeConnect</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="getting-started.html" class="nav-link">Getting Started</a>
+                <a href="api.html" class="nav-link">API Reference</a>
+                <a href="examples.html" class="nav-link">Examples</a>
+                <a href="support.html" class="nav-link">Support</a>
+                <a href="contributing.html" class="nav-link active">Contributing</a>
+                <a href="https://github.com/isc-codeconnect" class="nav-link external" target="_blank">GitHub</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Contributing to ISC-CodeConnect</h1>
+                <p class="page-subtitle">Help us improve the backend service and React/Next.js frontend for AI-powered code development</p>
+                <nav class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Contributing</span>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="container">
+                <div class="welcome-content">
+                    <h2>Welcome Contributors! 🎉</h2>
+                    <p>Thank you for your interest in contributing to ISC-CodeConnect! We're excited to work with developers, researchers, and enthusiasts who share our passion for advancing AI-powered software development.</p>
+                    
+                    <div class="contribution-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">150+</div>
+                            <div class="stat-label">Contributors</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2.5k+</div>
+                            <div class="stat-label">Commits</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">45+</div>
+                            <div class="stat-label">Releases</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">890+</div>
+                            <div class="stat-label">Issues Resolved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ways to Contribute -->
+        <section class="ways-to-contribute">
+            <div class="container">
+                <h2 class="section-title">Ways to Contribute</h2>
+                <div class="contribution-grid">
+                    <div class="contribution-card">
+                        <div class="contribution-icon">💻</div>
+                        <h3>Code Contributions</h3>
+                        <p>Help improve the codebase by fixing bugs, adding features, or optimizing performance.</p>
+                        <ul class="contribution-list">
+                            <li>Bug fixes and patches</li>
+                            <li>New features and enhancements</li>
+                            <li>Performance optimizations</li>
+                            <li>Code refactoring</li>
+                        </ul>
+                        <a href="#code-contributions" class="contribution-link">Learn More</a>
+                    </div>
+                    
+                    <div class="contribution-card">
+                        <div class="contribution-icon">📚</div>
+                        <h3>Documentation</h3>
+                        <p>Improve documentation, write tutorials, or create examples to help other users.</p>
+                        <ul class="contribution-list">
+                            <li>API documentation</li>
+                            <li>Tutorials and guides</li>
+                            <li>Code examples</li>
+                            <li>Translation</li>
+                        </ul>
+                        <a href="#documentation" class="contribution-link">Learn More</a>
+                    </div>
+                    
+                    <div class="contribution-card">
+                        <div class="contribution-icon">🐛</div>
+                        <h3>Testing & QA</h3>
+                        <p>Help ensure quality by testing features, reporting bugs, or writing test cases.</p>
+                        <ul class="contribution-list">
+                            <li>Bug reporting</li>
+                            <li>Feature testing</li>
+                            <li>Test case writing</li>
+                            <li>Platform testing</li>
+                        </ul>
+                        <a href="#testing" class="contribution-link">Learn More</a>
+                    </div>
+                    
+                    <div class="contribution-card">
+                        <div class="contribution-icon">🎨</div>
+                        <h3>Design & UX</h3>
+                        <p>Contribute to user interface design, user experience improvements, or visual assets.</p>
+                        <ul class="contribution-list">
+                            <li>UI/UX design</li>
+                            <li>Visual assets</li>
+                            <li>Accessibility improvements</li>
+                            <li>User research</li>
+                        </ul>
+                        <a href="#design" class="contribution-link">Learn More</a>
+                    </div>
+                    
+                    <div class="contribution-card">
+                        <div class="contribution-icon">💬</div>
+                        <h3>Community Support</h3>
+                        <p>Help other users, answer questions, or participate in community discussions.</p>
+                        <ul class="contribution-list">
+                            <li>Answer questions</li>
+                            <li>Help in forums</li>
+                            <li>Moderate discussions</li>
+                            <li>Organize events</li>
+                        </ul>
+                        <a href="#community" class="contribution-link">Learn More</a>
+                    </div>
+                    
+                    <div class="contribution-card">
+                        <div class="contribution-icon">🔬</div>
+                        <h3>Research & Innovation</h3>
+                        <p>Contribute research, experimental features, or innovative approaches to AI development.</p>
+                        <ul class="contribution-list">
+                            <li>Research papers</li>
+                            <li>Experimental features</li>
+                            <li>Performance benchmarks</li>
+                            <li>Novel algorithms</li>
+                        </ul>
+                        <a href="#research" class="contribution-link">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Getting Started -->
+        <section class="getting-started-contrib">
+            <div class="container">
+                <h2 class="section-title">Getting Started</h2>
+                
+                <div class="steps-container">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Read the Code of Conduct</h3>
+                            <p>Familiarize yourself with our <a href="#code-of-conduct">Code of Conduct</a> to understand our community standards and expectations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Set Up Development Environment</h3>
+                            <p>Follow our <a href="#dev-setup">development setup guide</a> to get your local environment ready for contributing.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Find an Issue or Create One</h3>
+                            <p>Browse our <a href="https://github.com/isc-codeconnect/issues" target="_blank">issue tracker</a> or create a new issue for bugs or feature requests.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Make Your Contribution</h3>
+                            <p>Create a fork, make your changes, and submit a pull request following our guidelines.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Development Setup -->
+        <section id="dev-setup" class="dev-setup-section">
+            <div class="container">
+                <h2 class="section-title">Development Setup</h2>
+                
+                <div class="setup-tabs">
+                    <button class="tab-btn active" data-tab="local">Local Development</button>
+                    <button class="tab-btn" data-tab="docker">Docker Setup</button>
+                    <button class="tab-btn" data-tab="cloud">Cloud Development</button>
+                </div>
+                
+                <!-- Local Development -->
+                <div class="setup-content active" id="local">
+                    <h3>Local Development Setup</h3>
+                    
+                    <div class="setup-step">
+                        <h4>Prerequisites</h4>
+                        <ul>
+                            <li>Python 3.8 or higher</li>
+                            <li>Git</li>
+                            <li>Node.js 16+ (for frontend development)</li>
+                            <li>PostgreSQL 12+ (for database features)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="setup-step">
+                        <h4>1. Clone the Repository</h4>
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span class="code-title">Terminal</span>
+                                <button class="copy-btn" data-copy="clone-code">Copy</button>
+                            </div>
+                            <pre><code id="clone-code" class="language-bash"># Clone your fork
+git clone https://github.com/YOUR_USERNAME/isc-codeconnect.git
+cd isc-codeconnect
+
+# Add upstream remote
+git remote add upstream https://github.com/isc-codeconnect/isc-codeconnect.git</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="setup-step">
+                        <h4>2. Set Up Python Environment</h4>
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span class="code-title">Terminal</span>
+                                <button class="copy-btn" data-copy="python-setup">Copy</button>
+                            </div>
+                            <pre><code id="python-setup" class="language-bash"># Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+# On macOS/Linux:
+source venv/bin/activate
+# On Windows:
+# venv\Scripts\activate
+
+# Install dependencies
+pip install -e ".[dev]"
+
+# Install pre-commit hooks
+pre-commit install</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="setup-step">
+                        <h4>3. Configure Environment</h4>
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span class="code-title">.env</span>
+                                <button class="copy-btn" data-copy="env-config">Copy</button>
+                            </div>
+                            <pre><code id="env-config" class="language-bash"># Copy example environment file
+cp .env.example .env
+
+# Edit .env with your configuration
+# Required variables:
+ISC_API_KEY=your_development_api_key
+DATABASE_URL=postgresql://user:password@localhost:5432/isc_codeconnect_dev
+REDIS_URL=redis://localhost:6379
+DEBUG=true</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="setup-step">
+                        <h4>4. Run Tests</h4>
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span class="code-title">Terminal</span>
+                                <button class="copy-btn" data-copy="test-setup">Copy</button>
+                            </div>
+                            <pre><code id="test-setup" class="language-bash"># Run unit tests
+pytest tests/unit
+
+# Run integration tests
+pytest tests/integration
+
+# Run all tests with coverage
+pytest --cov=isc_codeconnect tests/
+
+# Run linting
+flake8 src/
+black --check src/
+mypy src/</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Docker Setup -->
+                <div class="setup-content" id="docker">
+                    <h3>Docker Development Setup</h3>
+                    
+                    <div class="setup-step">
+                        <h4>Quick Start with Docker Compose</h4>
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span class="code-title">Terminal</span>
+                                <button class="copy-btn" data-copy="docker-setup">Copy</button>
+                            </div>
+                            <pre><code id="docker-setup" class="language-bash"># Build and start all services
+docker-compose -f docker-compose.dev.yml up --build
+
+# Run in detached mode
+docker-compose -f docker-compose.dev.yml up -d
+
+# View logs
+docker-compose -f docker-compose.dev.yml logs -f
+
+# Stop services
+docker-compose -f docker-compose.dev.yml down</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="setup-step">
+                        <h4>Development Commands</h4>
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span class="code-title">Terminal</span>
+                                <button class="copy-btn" data-copy="docker-dev">Copy</button>
+                            </div>
+                            <pre><code id="docker-dev" class="language-bash"># Execute commands in running container
+docker-compose exec app python -m pytest tests/
+
+# Shell access
+docker-compose exec app bash
+
+# Install new dependencies
+docker-compose exec app pip install package_name
+
+# Rebuild specific service
+docker-compose build app</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cloud Development -->
+                <div class="setup-content" id="cloud">
+                    <h3>Cloud Development Setup</h3>
+                    
+                    <div class="cloud-options">
+                        <div class="cloud-option">
+                            <h4>GitHub Codespaces</h4>
+                            <p>Develop directly in your browser with a pre-configured environment.</p>
+                            <div class="code-example">
+                                <div class="code-header">
+                                    <span class="code-title">Setup</span>
+                                    <button class="copy-btn" data-copy="codespaces-setup">Copy</button>
+                                </div>
+                                <pre><code id="codespaces-setup" class="language-bash"># Everything is pre-configured!
+# Just open the repository in Codespaces
+
+# Run the application
+make dev
+
+# Run tests
+make test</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="cloud-option">
+                            <h4>Gitpod</h4>
+                            <p>Cloud development environment with instant setup.</p>
+                            <p>Click the button to start: <a href="https://gitpod.io/#https://github.com/isc-codeconnect/isc-codeconnect" target="_blank" class="btn btn-outline">Open in Gitpod</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contribution Guidelines -->
+        <section id="code-contributions" class="guidelines-section">
+            <div class="container">
+                <h2 class="section-title">Contribution Guidelines</h2>
+                
+                <div class="guidelines-grid">
+                    <div class="guideline-card">
+                        <h3>🔧 Code Standards</h3>
+                        <ul>
+                            <li>Follow PEP 8 for Python code</li>
+                            <li>Use meaningful variable and function names</li>
+                            <li>Include docstrings for all public functions</li>
+                            <li>Add type hints where appropriate</li>
+                            <li>Keep functions small and focused</li>
+                            <li>Write self-documenting code</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="guideline-card">
+                        <h3>🧪 Testing Requirements</h3>
+                        <ul>
+                            <li>Write tests for all new features</li>
+                            <li>Maintain minimum 80% code coverage</li>
+                            <li>Include both unit and integration tests</li>
+                            <li>Test edge cases and error conditions</li>
+                            <li>Use descriptive test names</li>
+                            <li>Mock external dependencies</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="guideline-card">
+                        <h3>📝 Commit Messages</h3>
+                        <ul>
+                            <li>Use conventional commit format</li>
+                            <li>Start with type: feat, fix, docs, etc.</li>
+                            <li>Keep first line under 50 characters</li>
+                            <li>Include detailed description if needed</li>
+                            <li>Reference issues when applicable</li>
+                            <li>Use imperative mood</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="guideline-card">
+                        <h3>🔀 Pull Request Process</h3>
+                        <ul>
+                            <li>Create feature branch from main</li>
+                            <li>Make atomic, focused commits</li>
+                            <li>Update documentation as needed</li>
+                            <li>Ensure all tests pass</li>
+                            <li>Request review from maintainers</li>
+                            <li>Address feedback promptly</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="example-section">
+                    <h3>Example Workflow</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="code-title">Git Workflow</span>
+                            <button class="copy-btn" data-copy="git-workflow">Copy</button>
+                        </div>
+                        <pre><code id="git-workflow" class="language-bash"># 1. Create and switch to feature branch
+git checkout -b feat/add-new-agent-type
+
+# 2. Make your changes
+# ... edit files ...
+
+# 3. Add and commit changes
+git add .
+git commit -m "feat: add support for custom agent types
+
+- Add CustomAgent class with configurable behavior
+- Implement agent type registry system
+- Add comprehensive tests for new functionality
+- Update documentation with usage examples
+
+Closes #123"
+
+# 4. Push to your fork
+git push origin feat/add-new-agent-type
+
+# 5. Create pull request on GitHub
+# Use the GitHub web interface or gh CLI</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recognition Program -->
+        <section class="recognition-section">
+            <div class="container">
+                <h2 class="section-title">Contributor Recognition</h2>
+                
+                <div class="recognition-grid">
+                    <div class="recognition-card">
+                        <div class="recognition-icon">🌟</div>
+                        <h3>Hall of Fame</h3>
+                        <p>Our top contributors are featured in our Hall of Fame with special recognition.</p>
+                    </div>
+                    
+                    <div class="recognition-card">
+                        <div class="recognition-icon">🏆</div>
+                        <h3>Badges & Achievements</h3>
+                        <p>Earn badges for different types of contributions and milestones.</p>
+                    </div>
+                    
+                    <div class="recognition-card">
+                        <div class="recognition-icon">🎁</div>
+                        <h3>Swag & Rewards</h3>
+                        <p>Active contributors receive ISC-CodeConnect swag and exclusive access.</p>
+                    </div>
+                    
+                    <div class="recognition-card">
+                        <div class="recognition-icon">💼</div>
+                        <h3>Career Opportunities</h3>
+                        <p>Outstanding contributors may be considered for job opportunities.</p>
+                    </div>
+                </div>
+                
+                <div class="top-contributors">
+                    <h3>This Month's Top Contributors</h3>
+                    <div class="contributor-list">
+                        <div class="contributor-item">
+                            <img src="https://github.com/avatar1.png" alt="Contributor" class="contributor-avatar">
+                            <div class="contributor-info">
+                                <h4>@alice-dev</h4>
+                                <p>15 commits, 3 PRs merged</p>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <img src="https://github.com/avatar2.png" alt="Contributor" class="contributor-avatar">
+                            <div class="contributor-info">
+                                <h4>@bob-tester</h4>
+                                <p>25 issues reported, 8 tests added</p>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <img src="https://github.com/avatar3.png" alt="Contributor" class="contributor-avatar">
+                            <div class="contributor-info">
+                                <h4>@charlie-docs</h4>
+                                <p>10 documentation pages updated</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code of Conduct -->
+        <section id="code-of-conduct" class="code-of-conduct-section">
+            <div class="container">
+                <h2 class="section-title">Code of Conduct</h2>
+                
+                <div class="conduct-content">
+                    <div class="conduct-summary">
+                        <h3>Our Commitment</h3>
+                        <p>We are committed to providing a welcoming, inclusive, and harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.</p>
+                    </div>
+                    
+                    <div class="conduct-standards">
+                        <h3>Expected Behavior</h3>
+                        <ul>
+                            <li>Be respectful and inclusive in all interactions</li>
+                            <li>Use welcoming and professional language</li>
+                            <li>Be patient with newcomers and help them learn</li>
+                            <li>Focus on constructive criticism and feedback</li>
+                            <li>Accept responsibility for mistakes and learn from them</li>
+                            <li>Show empathy towards other community members</li>
+                        </ul>
+                        
+                        <h3>Unacceptable Behavior</h3>
+                        <ul>
+                            <li>Harassment, intimidation, or discrimination</li>
+                            <li>Offensive comments or personal attacks</li>
+                            <li>Trolling, insulting, or derogatory language</li>
+                            <li>Publishing private information without consent</li>
+                            <li>Spam or excessive self-promotion</li>
+                            <li>Any conduct that disrupts the community</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="conduct-reporting">
+                        <h3>Reporting Issues</h3>
+                        <p>If you experience or witness unacceptable behavior, please report it to our moderation team at <a href="mailto:conduct@isc-codeconnect.com">conduct@isc-codeconnect.com</a>. All reports will be handled confidentially.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section class="resources-section">
+            <div class="container">
+                <h2 class="section-title">Additional Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">📖</div>
+                        <h3>Developer Guide</h3>
+                        <p>Comprehensive guide for developing with ISC-CodeConnect</p>
+                        <a href="#" class="resource-link">Read Guide</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">🎯</div>
+                        <h3>Architecture Overview</h3>
+                        <p>Learn about the system architecture and design patterns</p>
+                        <a href="#" class="resource-link">View Architecture</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">🔧</div>
+                        <h3>API Documentation</h3>
+                        <p>Complete API reference and examples</p>
+                        <a href="api.html" class="resource-link">Browse API</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">💬</div>
+                        <h3>Community Chat</h3>
+                        <p>Join our Discord for real-time discussions</p>
+                        <a href="https://discord.gg/isc-codeconnect" class="resource-link" target="_blank">Join Discord</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ISC-CodeConnect</h3>
+                    <p>Advanced AI-powered code generation and analysis platform</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">GitHub</a>
+                        <a href="#" class="social-link">Discord</a>
+                        <a href="#" class="social-link">Twitter</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Documentation</h4>
+                    <ul class="footer-links">
+                        <li><a href="getting-started.html">Getting Started</a></li>
+                        <li><a href="api.html">API Reference</a></li>
+                        <li><a href="examples.html">Examples</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul class="footer-links">
+                        <li><a href="contributing.html">Contributing</a></li>
+                        <li><a href="#">Issues</a></li>
+                        <li><a href="#">Discussions</a></li>
+                        <li><a href="#">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Changelog</a></li>
+                        <li><a href="#">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ISC-CodeConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all tabs and content
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.setup-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Copy code functionality
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const codeId = btn.getAttribute('data-copy');
+                const codeElement = document.getElementById(codeId);
+                
+                if (codeElement) {
+                    navigator.clipboard.writeText(codeElement.textContent).then(() => {
+                        btn.textContent = 'Copied!';
+                        setTimeout(() => {
+                            btn.textContent = 'Copy';
+                        }, 2000);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

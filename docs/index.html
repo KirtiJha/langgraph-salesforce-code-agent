@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISC-CodeConnect - AI-Powered Code Generation for Salesforce</title>
+    <meta
+      name="description"
+      content="Enterprise-grade AI code generation and analysis system for Salesforce development using IBM WatsonX and vector databases."
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/dark-theme.css" />
+    <link rel="stylesheet" href="assets/css/contrast-fixes.css" />
+
+    <!-- Highlight.js for code syntax highlighting -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css"
+    />
+
+    <!-- Chart.js for metrics visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <img
+            src="assets/images/logo.svg"
+            alt="ISC-CodeConnect"
+            class="nav-logo"
+          />
+          <span class="nav-title">ISC-CodeConnect</span>
+        </div>
+
+        <div class="nav-menu" id="nav-menu">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#architecture" class="nav-link">Architecture</a>
+          <a href="#documentation" class="nav-link">Docs</a>
+          <a href="#api" class="nav-link">API</a>
+          <a href="#community" class="nav-link">Community</a>
+
+          <div class="nav-actions">
+            <a
+              href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent"
+              class="btn btn-outline"
+              target="_blank"
+            >
+              <i class="fab fa-github"></i> Repository
+            </a>
+            <button
+              id="theme-toggle"
+              class="theme-toggle"
+              aria-label="Toggle theme"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+            <a href="#get-started" class="btn btn-primary">Get Started</a>
+          </div>
+        </div>
+
+        <div class="nav-toggle" id="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-background">
+        <div class="hero-particles"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="hero-scroll">
+        <div class="scroll-indicator">
+          <div class="scroll-arrow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Powerful Features</h2>
+          <p class="section-subtitle">
+            Advanced AI capabilities designed for enterprise Salesforce
+            development
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3 class="feature-title">AI-Powered Generation</h3>
+            <p class="feature-description">
+              Leverage IBM WatsonX's advanced language models to generate
+              high-quality, contextually aware code from natural language
+              descriptions.
+            </p>
+            <div class="feature-tech">
+              <span class="tech-tag">WatsonX</span>
+              <span class="tech-tag">LLaMA 2</span>
+              <span class="tech-tag">RAG</span>
+            </div>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <h3 class="feature-title">Vector Database</h3>
+            <p class="feature-description">
+              Advanced vector search using IBM CIO Milvus for intelligent code
+              retrieval and context-aware generation based on existing codebase
+              patterns.
+            </p>
+            <div class="feature-tech">
+              <span class="tech-tag">Milvus</span>
+              <span class="tech-tag">Vector Search</span>
+              <span class="tech-tag">Embeddings</span>
+            </div>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3 class="feature-title">Multi-Language Support</h3>
+            <p class="feature-description">
+              Generate code in Apex, JavaScript, Java, and Python with
+              specialized agents for different Salesforce development scenarios.
+            </p>
+            <div class="feature-tech">
+              <span class="tech-tag">Apex</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">Python</span>
+            </div>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="feature-title">Enterprise Security</h3>
+            <p class="feature-description">
+              Built with enterprise-grade security, featuring authentication,
+              authorization, data encryption, and comprehensive audit logging.
+            </p>
+            <div class="feature-tech">
+              <span class="tech-tag">OAuth</span>
+              <span class="tech-tag">Encryption</span>
+              <span class="tech-tag">Audit</span>
+            </div>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+            <div class="feature-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3 class="feature-title">Intelligent Agents</h3>
+            <p class="feature-description">
+              Specialized AI agents for different tasks: code generation,
+              testing, analysis, and documentation with autonomous reasoning
+              capabilities.
+            </p>
+            <div class="feature-tech">
+              <span class="tech-tag">ReAct</span>
+              <span class="tech-tag">LangGraph</span>
+              <span class="tech-tag">Multi-Agent</span>
+            </div>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+            <div class="feature-icon">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <h3 class="feature-title">Production Ready</h3>
+            <p class="feature-description">
+              Scalable architecture with monitoring, logging, performance
+              optimization, and comprehensive testing for enterprise deployment.
+            </p>
+            <div class="feature-tech">
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Kubernetes</span>
+              <span class="tech-tag">Monitoring</span>
+            </div>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="feature-icon">
+              <i class="fab fa-react"></i>
+            </div>
+            <h3 class="feature-title">Modern React/Next.js Frontend</h3>
+            <p class="feature-description">
+              Sleek and responsive user interface built with React and Next.js,
+              providing an intuitive experience for developers with real-time
+              feedback.
+            </p>
+            <div class="feature-tech">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Carbon Design</span>
+            </div>
+          </div>
+
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="175">
+            <div class="feature-icon">
+              <i class="fab fa-python"></i>
+            </div>
+            <h3 class="feature-title">Python Backend Services</h3>
+            <p class="feature-description">
+              Robust Python-based backend with LangGraph orchestration, managing
+              the agent network and providing RESTful APIs for the frontend.
+            </p>
+            <div class="feature-tech">
+              <span class="tech-tag">Python 3.12</span>
+              <span class="tech-tag">LangGraph</span>
+              <span class="tech-tag">FastAPI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">System Architecture</h2>
+          <p class="section-subtitle">
+            Scalable, secure, and intelligent architecture designed for
+            enterprise needs
+          </p>
+        </div>
+
+        <div class="architecture-content">
+          <div class="architecture-diagram">
+            <div class="arch-layer" data-layer="frontend">
+              <h4>Frontend Layer</h4>
+              <div class="arch-components">
+                <div class="arch-component">React UI</div>
+                <div class="arch-component">API Client</div>
+              </div>
+            </div>
+
+            <div class="arch-layer" data-layer="api">
+              <h4>API Gateway</h4>
+              <div class="arch-components">
+                <div class="arch-component">FastAPI</div>
+                <div class="arch-component">Authentication</div>
+                <div class="arch-component">Rate Limiting</div>
+              </div>
+            </div>
+
+            <div class="arch-layer" data-layer="agents">
+              <h4>AI Agent System</h4>
+              <div class="arch-components">
+                <div class="arch-component">Router Agent</div>
+                <div class="arch-component">Code Generator</div>
+                <div class="arch-component">Test Generator</div>
+                <div class="arch-component">LWC Generator</div>
+              </div>
+            </div>
+
+            <div class="arch-layer" data-layer="services">
+              <h4>Core Services</h4>
+              <div class="arch-components">
+                <div class="arch-component">Vector Search</div>
+                <div class="arch-component">Code Analysis</div>
+                <div class="arch-component">Context Manager</div>
+              </div>
+            </div>
+
+            <div class="arch-layer" data-layer="data">
+              <h4>Data Layer</h4>
+              <div class="arch-components">
+                <div class="arch-component">IBM CIO Milvus</div>
+                <div class="arch-component">Redis Cache</div>
+                <div class="arch-component">File Storage</div>
+              </div>
+            </div>
+
+            <div class="arch-layer" data-layer="external">
+              <h4>External Services</h4>
+              <div class="arch-components">
+                <div class="arch-component">IBM WatsonX</div>
+                <div class="arch-component">GitHub API</div>
+                <div class="arch-component">Salesforce APIs</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="architecture-info">
+            <div class="arch-tabs">
+              <button class="arch-tab active" data-tab="overview">
+                Overview
+              </button>
+              <button class="arch-tab" data-tab="flow">Data Flow</button>
+              <button class="arch-tab" data-tab="scaling">Scaling</button>
+            </div>
+
+            <div class="arch-content" id="arch-overview">
+              <h4>Microservices Architecture</h4>
+              <ul>
+                <li>
+                  <strong>Containerized Deployment:</strong> Docker containers
+                  with Kubernetes orchestration
+                </li>
+                <li>
+                  <strong>API-First Design:</strong> RESTful APIs with OpenAPI
+                  specifications
+                </li>
+                <li>
+                  <strong>Event-Driven:</strong> Asynchronous processing with
+                  message queues
+                </li>
+                <li>
+                  <strong>Multi-Tenant:</strong> Secure isolation for enterprise
+                  customers
+                </li>
+              </ul>
+            </div>
+
+            <div class="arch-content" id="arch-flow" style="display: none">
+              <h4>Request Processing Flow</h4>
+              <ol>
+                <li>User submits natural language request</li>
+                <li>
+                  Router agent analyzes intent and selects appropriate
+                  specialist
+                </li>
+                <li>Vector database retrieves relevant code patterns</li>
+                <li>AI models generate contextually aware code</li>
+                <li>Code is validated and formatted</li>
+                <li>Response delivered with metadata and suggestions</li>
+              </ol>
+            </div>
+
+            <div class="arch-content" id="arch-scaling" style="display: none">
+              <h4>Horizontal Scaling</h4>
+              <ul>
+                <li>
+                  <strong>Load Balancing:</strong> NGINX with health checks
+                </li>
+                <li>
+                  <strong>Auto-Scaling:</strong> Kubernetes HPA based on
+                  CPU/memory
+                </li>
+                <li>
+                  <strong>Database Sharding:</strong> Milvus collection
+                  partitioning
+                </li>
+                <li>
+                  <strong>Caching Strategy:</strong> Multi-layer Redis caching
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code Demo Section -->
+    <section id="demo" class="code-demo">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">See It In Action</h2>
+          <p class="section-subtitle">
+            Transform natural language into production-ready Salesforce code
+          </p>
+        </div>
+
+        <div class="demo-container">
+          <div class="demo-input">
+            <h4>Natural Language Input</h4>
+            <div class="input-box">
+              <textarea
+                id="demo-prompt"
+                placeholder="Create an Apex trigger that sends email notifications when a high-value opportunity is created..."
+                rows="4"
+              ></textarea>
+              <button class="btn btn-primary" id="generate-btn">
+                <i class="fas fa-magic"></i> Generate Code
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-output">
+            <h4>Generated Code</h4>
+            <div class="code-tabs">
+              <button class="code-tab active" data-lang="apex">Apex</button>
+              <button class="code-tab" data-lang="test">Test</button>
+              <button class="code-tab" data-lang="metadata">Metadata</button>
+            </div>
+
+            <div class="code-container">
+              <div class="code-actions">
+                <button class="code-action" title="Copy to clipboard">
+                  <i class="fas fa-copy"></i>
+                </button>
+                <button class="code-action" title="Download">
+                  <i class="fas fa-download"></i>
+                </button>
+                <button class="code-action" title="Open in IDE">
+                  <i class="fas fa-external-link-alt"></i>
+                </button>
+              </div>
+
+              <pre
+                id="demo-code"
+              ><code class="language-apex">// Generated code will appear here...</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-metrics">
+          <div class="metric">
+            <div class="metric-value">2.3s</div>
+            <div class="metric-label">Generation Time</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">94%</div>
+            <div class="metric-label">Confidence Score</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">15</div>
+            <div class="metric-label">Similar Patterns Found</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section id="documentation" class="documentation">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Comprehensive Documentation</h2>
+          <p class="section-subtitle">
+            Everything you need to get started, develop, and deploy
+          </p>
+        </div>
+
+        <div class="docs-grid">
+          <div class="doc-category">
+            <div class="doc-header">
+              <i class="fas fa-rocket"></i>
+              <h3>Getting Started</h3>
+            </div>
+            <div class="doc-links">
+              <a href="getting-started.html" class="doc-link">
+                <span>Quick Start Guide</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="installation.html" class="doc-link">
+                <span>Installation</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="configuration.html" class="doc-link">
+                <span>Configuration</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="doc-category">
+            <div class="doc-header">
+              <i class="fas fa-cogs"></i>
+              <h3>Development</h3>
+            </div>
+            <div class="doc-links">
+              <a href="architecture.html" class="doc-link">
+                <span>Architecture Guide</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="agents.html" class="doc-link">
+                <span>Agent System</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="development.html" class="doc-link">
+                <span>Development Guide</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="doc-category">
+            <div class="doc-header">
+              <i class="fas fa-code"></i>
+              <h3>API Reference</h3>
+            </div>
+            <div class="doc-links">
+              <a href="api.html" class="doc-link">
+                <span>REST API</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="webhooks.html" class="doc-link">
+                <span>Webhooks</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="sdk.html" class="doc-link">
+                <span>SDKs</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="doc-category">
+            <div class="doc-header">
+              <i class="fas fa-shield-alt"></i>
+              <h3>Operations</h3>
+            </div>
+            <div class="doc-links">
+              <a href="deployment.html" class="doc-link">
+                <span>Deployment</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="security.html" class="doc-link">
+                <span>Security</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="monitoring.html" class="doc-link">
+                <span>Monitoring</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-actions">
+          <a
+            href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent/wiki"
+            class="btn btn-outline btn-large"
+            target="_blank"
+          >
+            <i class="fas fa-book"></i> View Full Wiki
+          </a>
+          <a href="search.html" class="btn btn-primary btn-large">
+            <i class="fas fa-search"></i> Search Docs
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- API Explorer Section -->
+    <section id="api" class="api-explorer">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Interactive API Explorer</h2>
+          <p class="section-subtitle">
+            Test our APIs directly from your browser
+          </p>
+        </div>
+
+        <div class="api-container">
+          <div class="api-sidebar">
+            <div class="api-search">
+              <input
+                type="text"
+                placeholder="Search endpoints..."
+                id="api-search"
+              />
+            </div>
+
+            <div class="api-endpoints">
+              <div class="endpoint-group">
+                <h4>Code Generation</h4>
+                <div class="endpoint active" data-endpoint="generate">
+                  <span class="method post">POST</span>
+                  <span class="path">/api/v1/generate</span>
+                </div>
+                <div class="endpoint" data-endpoint="analyze">
+                  <span class="method post">POST</span>
+                  <span class="path">/api/v1/analyze</span>
+                </div>
+              </div>
+
+              <div class="endpoint-group">
+                <h4>Vector Search</h4>
+                <div class="endpoint" data-endpoint="search">
+                  <span class="method get">GET</span>
+                  <span class="path">/api/v1/search</span>
+                </div>
+                <div class="endpoint" data-endpoint="similar">
+                  <span class="method post">POST</span>
+                  <span class="path">/api/v1/similar</span>
+                </div>
+              </div>
+
+              <div class="endpoint-group">
+                <h4>System</h4>
+                <div class="endpoint" data-endpoint="health">
+                  <span class="method get">GET</span>
+                  <span class="path">/api/v1/health</span>
+                </div>
+                <div class="endpoint" data-endpoint="metrics">
+                  <span class="method get">GET</span>
+                  <span class="path">/api/v1/metrics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="api-main">
+            <div class="api-header">
+              <h3 id="api-title">POST /api/v1/generate</h3>
+              <span class="api-badge">Code Generation</span>
+            </div>
+
+            <div class="api-tabs">
+              <button class="api-tab active" data-tab="request">Request</button>
+              <button class="api-tab" data-tab="response">Response</button>
+              <button class="api-tab" data-tab="examples">Examples</button>
+            </div>
+
+            <div class="api-content">
+              <div class="api-panel" id="request-panel">
+                <h4>Request Body</h4>
+                <div class="code-editor">
+                  <textarea id="api-request" rows="15">
+{
+  "prompt": "Create an Apex trigger for Account object",
+  "language": "apex",
+  "context": {
+    "object_type": "Account",
+    "business_logic": "validation"
+  },
+  "options": {
+    "include_tests": true,
+    "code_style": "enterprise"
+  }
+}</textarea
+                  >
+                </div>
+
+                <div class="api-actions">
+                  <button class="btn btn-primary" id="try-api">
+                    <i class="fas fa-play"></i> Try It Out
+                  </button>
+                  <button class="btn btn-outline" id="clear-api">
+                    <i class="fas fa-eraser"></i> Clear
+                  </button>
+                </div>
+              </div>
+
+              <div class="api-panel" id="response-panel" style="display: none">
+                <h4>Response</h4>
+                <div class="response-status">
+                  <span class="status-code">200</span>
+                  <span class="status-text">OK</span>
+                </div>
+                <pre id="api-response"><code class="language-json">{
+  "success": true,
+  "code": "trigger AccountValidationTrigger on Account (before insert, before update) {\n    // Generated trigger code\n}",
+  "language": "apex",
+  "metadata": {
+    "confidence_score": 0.95,
+    "processing_time": 1.2,
+    "model_used": "meta-llama/llama-2-70b-chat"
+  },
+  "suggestions": [
+    "Consider adding bulk processing logic",
+    "Add error handling for edge cases"
+  ]
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Join Our Community</h2>
+          <p class="section-subtitle">
+            Connect with developers, contribute to the project, and get support
+          </p>
+        </div>
+
+        <div class="community-grid">
+          <div class="community-card">
+            <div class="community-icon">
+              <i class="fab fa-github"></i>
+            </div>
+            <h3>GitHub</h3>
+            <p>
+              Contribute to the codebase, report issues, and request features
+            </p>
+            <div class="community-stats">
+              <span><i class="fas fa-star"></i> 245 stars</span>
+              <span><i class="fas fa-code-branch"></i> 67 forks</span>
+            </div>
+            <a
+              href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent"
+              class="btn btn-outline"
+              target="_blank"
+            >
+              View Repository
+            </a>
+          </div>
+
+          <div class="community-card">
+            <div class="community-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3>Discussions</h3>
+            <p>Ask questions, share ideas, and help other developers</p>
+            <div class="community-stats">
+              <span><i class="fas fa-users"></i> 1,200+ members</span>
+              <span><i class="fas fa-comment"></i> 350+ discussions</span>
+            </div>
+            <a
+              href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent/discussions"
+              class="btn btn-outline"
+              target="_blank"
+            >
+              Join Discussions
+            </a>
+          </div>
+
+          <div class="community-card">
+            <div class="community-icon">
+              <i class="fas fa-book"></i>
+            </div>
+            <h3>Documentation</h3>
+            <p>Comprehensive guides, tutorials, and API documentation</p>
+            <div class="community-stats">
+              <span><i class="fas fa-file-alt"></i> 50+ pages</span>
+              <span><i class="fas fa-eye"></i> 10k+ views</span>
+            </div>
+            <a
+              href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent/wiki"
+              class="btn btn-outline"
+              target="_blank"
+            >
+              Read Docs
+            </a>
+          </div>
+
+          <div class="community-card">
+            <div class="community-icon">
+              <i class="fas fa-hands-helping"></i>
+            </div>
+            <h3>Support</h3>
+            <p>Get help from our team and community experts</p>
+            <div class="community-stats">
+              <span><i class="fas fa-clock"></i> 24h response</span>
+              <span><i class="fas fa-check"></i> 95% resolved</span>
+            </div>
+            <a href="support.html" class="btn btn-outline"> Get Support </a>
+          </div>
+        </div>
+
+        <div class="newsletter">
+          <div class="newsletter-content">
+            <h3>Stay Updated</h3>
+            <p>Get the latest updates, features, and community news</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Enter your email" required />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Started Section -->
+    <section id="get-started" class="get-started">
+      <div class="container">
+        <div class="get-started-content">
+          <div class="get-started-text">
+            <h2>Ready to Get Started?</h2>
+            <p>
+              Transform your Salesforce development workflow with AI-powered
+              code generation. Install ISC-CodeConnect and start building
+              smarter today.
+            </p>
+
+            <div class="installation-options">
+              <div class="install-option">
+                <h4>Quick Install</h4>
+                <div class="install-command">
+                  <code>pip install isc-code-connect</code>
+                  <button class="copy-btn" title="Copy to clipboard">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="install-option">
+                <h4>Docker</h4>
+                <div class="install-command">
+                  <code>docker run -p 8000:8000 isc-code-connect</code>
+                  <button class="copy-btn" title="Copy to clipboard">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="get-started-actions">
+              <a href="getting-started.html" class="btn btn-primary btn-large">
+                <i class="fas fa-book-open"></i> Full Installation Guide
+              </a>
+              <a
+                href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent"
+                class="btn btn-outline btn-large"
+                target="_blank"
+              >
+                <i class="fab fa-github"></i> View Source
+              </a>
+            </div>
+          </div>
+
+          <div class="get-started-visual">
+            <div class="terminal-window">
+              <div class="terminal-header">
+                <div class="terminal-controls">
+                  <span class="terminal-dot red"></span>
+                  <span class="terminal-dot yellow"></span>
+                  <span class="terminal-dot green"></span>
+                </div>
+                <span class="terminal-title">Terminal</span>
+              </div>
+
+              <div class="terminal-content" id="terminal-content">
+                <div class="terminal-line">
+                  <span class="terminal-prompt">$ </span>
+                  <span class="terminal-command"
+                    >pip install isc-code-connect</span
+                  >
+                </div>
+                <div class="terminal-output">
+                  Installing isc-code-connect...
+                </div>
+                <div class="terminal-output success">
+                  ✓ Installation complete!
+                </div>
+
+                <div class="terminal-line">
+                  <span class="terminal-prompt">$ </span>
+                  <span class="terminal-command">isc-connect start</span>
+                </div>
+                <div class="terminal-output">
+                  🚀 Starting ISC-CodeConnect...
+                </div>
+                <div class="terminal-output">
+                  📡 API server running on http://localhost:8000
+                </div>
+                <div class="terminal-output">🤖 AI agents initialized</div>
+                <div class="terminal-output success">
+                  ✓ Ready to generate code!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="footer-brand">
+              <img
+                src="assets/images/logo-white.svg"
+                alt="ISC-CodeConnect"
+                class="footer-logo"
+              />
+              <span class="footer-title">ISC-CodeConnect</span>
+            </div>
+            <p class="footer-description">
+              Enterprise-grade AI-powered code generation for Salesforce
+              development. Transform natural language into production-ready code
+              with advanced AI.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h4>Product</h4>
+            <ul class="footer-links">
+              <li><a href="#features">Features</a></li>
+              <li><a href="#architecture">Architecture</a></li>
+              <li><a href="#api">API</a></li>
+              <li><a href="pricing.html">Pricing</a></li>
+              <li><a href="changelog.html">Changelog</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Documentation</h4>
+            <ul class="footer-links">
+              <li><a href="getting-started.html">Getting Started</a></li>
+              <li><a href="installation.html">Installation</a></li>
+              <li><a href="configuration.html">Configuration</a></li>
+              <li><a href="api.html">API Reference</a></li>
+              <li><a href="examples.html">Examples</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Community</h4>
+            <ul class="footer-links">
+              <li>
+                <a
+                  href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent/discussions"
+                  target="_blank"
+                  >Discussions</a
+                >
+              </li>
+              <li><a href="contributing.html">Contributing</a></li>
+              <li><a href="support.html">Support</a></li>
+              <li>
+                <a
+                  href="https://github.ibm.com/BPManagementTools/isc-code-connect-agent/wiki/Community"
+                  target="_blank"
+                  >Community Wiki</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Company</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="https://www.ibm.com/about" target="_blank"
+                  >About IBM</a
+                >
+              </li>
+              <li>
+                <a href="https://www.ibm.com/blogs/" target="_blank"
+                  >IBM Blog</a
+                >
+              </li>
+              <li>
+                <a href="https://www.ibm.com/employment/" target="_blank"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a href="https://www.ibm.com/contact/us/en/" target="_blank"
+                  >Contact</a
+                >
+              </li>
+              <li>
+                <a href="https://www.ibm.com/privacy" target="_blank"
+                  >Privacy</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            <p>&copy; 2025 IBM. All rights reserved.</p>
+          </div>
+          <div class="footer-legal">
+            <a href="https://www.ibm.com/legal" target="_blank"
+              >Terms of Service</a
+            >
+            <a href="https://www.ibm.com/privacy" target="_blank"
+              >Privacy Policy</a
+            >
+            <a href="https://www.ibm.com/security" target="_blank">Security</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/theme-toggle.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/demo.js"></script>
+    <script src="assets/js/api-explorer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+# Application specific configuration for TEST environement
+apiVersion: cirrus.ibm.com/v1alpha1
+kind: Application
+metadata:
+  name: isc-code-connect-agent-uat
+  labels:
+    applications.cirrus.ibm.com/pipeline: 855401a9-a75c-4dd5-801c-43929e461cb2
+    applications.cirrus.ibm.com/eal: EAL-009718
+spec:
+  env:
+    - name: APP_ENV
+      value: "test"
+    - name: production
+      value: "false"
+  replicas: 3
+  quota: q8gb

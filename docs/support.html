@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - ISC-CodeConnect Documentation</title>
+    <meta name="description" content="Get support and help for ISC-CodeConnect backend service and React/Next.js UI">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/dark-theme.css">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="assets/img/logo.svg" alt="ISC-CodeConnect" class="nav-logo">
+                <span class="nav-title">ISC-CodeConnect</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="getting-started.html" class="nav-link">Getting Started</a>
+                <a href="api.html" class="nav-link">API Reference</a>
+                <a href="examples.html" class="nav-link">Examples</a>
+                <a href="support.html" class="nav-link active">Support</a>
+                <a href="contributing.html" class="nav-link">Contributing</a>
+                <a href="https://github.com/isc-codeconnect" class="nav-link external" target="_blank">GitHub</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Support & Help</h1>
+                <p class="page-subtitle">Get the help you need to succeed with ISC-CodeConnect's backend service and React/Next.js frontend</p>
+                <nav class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Support</span>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Quick Help -->
+        <section class="quick-help">
+            <div class="container">
+                <h2 class="section-title">Quick Help</h2>
+                <div class="help-grid">
+                    <div class="help-card">
+                        <div class="help-icon">❓</div>
+                        <h3>FAQ</h3>
+                        <p>Find answers to frequently asked questions</p>
+                        <a href="#faq" class="help-link">Browse FAQ</a>
+                    </div>
+                    <div class="help-card">
+                        <div class="help-icon">🔧</div>
+                        <h3>Troubleshooting</h3>
+                        <p>Resolve common issues and problems</p>
+                        <a href="#troubleshooting" class="help-link">View Guide</a>
+                    </div>
+                    <div class="help-card">
+                        <div class="help-icon">📖</div>
+                        <h3>Documentation</h3>
+                        <p>Comprehensive guides and references</p>
+                        <a href="getting-started.html" class="help-link">Read Docs</a>
+                    </div>
+                    <div class="help-card">
+                        <div class="help-icon">💬</div>
+                        <h3>Community</h3>
+                        <p>Connect with other users and developers</p>
+                        <a href="#community" class="help-link">Join Community</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Channels -->
+        <section class="support-channels">
+            <div class="container">
+                <h2 class="section-title">Support Channels</h2>
+                <div class="channels-grid">
+                    <div class="channel-card priority-high">
+                        <div class="channel-header">
+                            <h3>🚨 Critical Issues</h3>
+                            <span class="response-time">< 4 hours</span>
+                        </div>
+                        <p>For production outages, security vulnerabilities, or critical bugs affecting business operations.</p>
+                        <div class="channel-actions">
+                            <a href="mailto:critical@isc-codeconnect.com" class="btn btn-primary">Email Critical Support</a>
+                            <a href="tel:+1-800-ISC-CODE" class="btn btn-outline">Call Emergency Line</a>
+                        </div>
+                    </div>
+                    
+                    <div class="channel-card priority-medium">
+                        <div class="channel-header">
+                            <h3>🎫 Standard Support</h3>
+                            <span class="response-time">< 24 hours</span>
+                        </div>
+                        <p>For general questions, feature requests, and non-critical issues.</p>
+                        <div class="channel-actions">
+                            <a href="#contact-form" class="btn btn-primary">Submit Ticket</a>
+                            <a href="mailto:support@isc-codeconnect.com" class="btn btn-outline">Email Support</a>
+                        </div>
+                    </div>
+                    
+                    <div class="channel-card priority-low">
+                        <div class="channel-header">
+                            <h3>💬 Community Support</h3>
+                            <span class="response-time">Community driven</span>
+                        </div>
+                        <p>Get help from the community, share experiences, and contribute to discussions.</p>
+                        <div class="channel-actions">
+                            <a href="https://discord.gg/isc-codeconnect" class="btn btn-primary" target="_blank">Join Discord</a>
+                            <a href="https://github.com/isc-codeconnect/discussions" class="btn btn-outline" target="_blank">GitHub Discussions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-categories">
+                    <button class="faq-category-btn active" data-category="general">General</button>
+                    <button class="faq-category-btn" data-category="installation">Installation</button>
+                    <button class="faq-category-btn" data-category="usage">Usage</button>
+                    <button class="faq-category-btn" data-category="troubleshooting">Troubleshooting</button>
+                    <button class="faq-category-btn" data-category="billing">Billing</button>
+                </div>
+                
+                <!-- General FAQ -->
+                <div class="faq-content active" data-category="general">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What is ISC-CodeConnect?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>ISC-CodeConnect is an advanced AI-powered platform that provides intelligent code generation, analysis, and assistance. It helps developers write better code faster by leveraging state-of-the-art language models and specialized tools.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What programming languages are supported?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>ISC-CodeConnect supports over 50 programming languages including Python, JavaScript, TypeScript, Java, C++, C#, Go, Rust, PHP, Ruby, Swift, Kotlin, and many more. The platform continuously adds support for new languages based on community demand.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Is my code data secure and private?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, security and privacy are our top priorities. All code data is encrypted in transit and at rest. We offer on-premises deployment options for enterprise customers, and we never use your code to train our models without explicit consent.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I use ISC-CodeConnect offline?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, ISC-CodeConnect offers offline capabilities through our local deployment option. This allows you to run the platform entirely within your infrastructure without internet connectivity, perfect for secure environments.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Installation FAQ -->
+                <div class="faq-content" data-category="installation">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What are the system requirements?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Minimum requirements: Python 3.8+, 4GB RAM, 2GB disk space. Recommended: Python 3.9+, 8GB RAM, 10GB disk space. For GPU acceleration: CUDA 11.2+ compatible GPU with 6GB+ VRAM.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How do I install ISC-CodeConnect?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Install using pip: <code>pip install isc-codeconnect</code>. For development installation: <code>git clone https://github.com/isc-codeconnect/isc-codeconnect && cd isc-codeconnect && pip install -e .</code></p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Why am I getting import errors?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Ensure you're using a compatible Python version (3.8+) and that all dependencies are installed. Try: <code>pip install --upgrade isc-codeconnect</code> and verify your environment with <code>python -c "import isc_codeconnect; print('OK')"</code></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Usage FAQ -->
+                <div class="faq-content" data-category="usage">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How do I get started with code generation?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Start with our <a href="getting-started.html">Getting Started guide</a>. The basic pattern is: create an agent, provide a prompt, and generate code. Check our <a href="examples.html">examples page</a> for specific use cases.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How can I improve code generation quality?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Provide clear, specific prompts with context. Include examples, specify requirements, mention coding standards, and provide relevant background information. Use the temperature parameter to control creativity vs. precision.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I customize the AI models?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, ISC-CodeConnect supports model customization through fine-tuning, prompt engineering, and custom tool integration. Enterprise customers can deploy custom models trained on their specific codebase and requirements.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Troubleshooting FAQ -->
+                <div class="faq-content" data-category="troubleshooting">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            API requests are timing out
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Check your internet connection and API endpoint. Increase timeout values in your configuration. For large requests, consider breaking them into smaller chunks or using async processing.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Generated code quality is poor
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Improve your prompts with more context and specific requirements. Adjust temperature settings (lower for more deterministic output). Consider using specialized agents for your domain or task type.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            High memory usage during processing
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Reduce batch sizes, enable streaming mode for large outputs, and consider using lighter model variants. Monitor system resources and adjust configuration parameters accordingly.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Billing FAQ -->
+                <div class="faq-content" data-category="billing">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How does pricing work?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We offer flexible pricing based on usage, including pay-per-use, monthly subscriptions, and enterprise licenses. Pricing depends on API calls, compute time, and features used. Check our pricing page for current rates.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Is there a free tier?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, we offer a generous free tier that includes 1000 API calls per month, basic features, and community support. Perfect for trying out the platform and small projects.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I change my plan anytime?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately for upgrades, and at the next billing cycle for downgrades. No cancellation fees apply.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Troubleshooting Section -->
+        <section id="troubleshooting" class="troubleshooting-section">
+            <div class="container">
+                <h2 class="section-title">Troubleshooting Guide</h2>
+                
+                <div class="troubleshooting-grid">
+                    <div class="troubleshooting-card">
+                        <h3>🚀 Performance Issues</h3>
+                        <div class="issue-list">
+                            <div class="issue-item">
+                                <strong>Slow response times</strong>
+                                <ul>
+                                    <li>Check your internet connection</li>
+                                    <li>Try using a lighter model variant</li>
+                                    <li>Reduce prompt complexity</li>
+                                    <li>Enable caching for repeated requests</li>
+                                </ul>
+                            </div>
+                            <div class="issue-item">
+                                <strong>High memory usage</strong>
+                                <ul>
+                                    <li>Reduce batch sizes</li>
+                                    <li>Enable streaming mode</li>
+                                    <li>Clear cache periodically</li>
+                                    <li>Use pagination for large datasets</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="troubleshooting-card">
+                        <h3>🔐 Authentication Issues</h3>
+                        <div class="issue-list">
+                            <div class="issue-item">
+                                <strong>API key not working</strong>
+                                <ul>
+                                    <li>Verify key is correctly set in environment</li>
+                                    <li>Check key hasn't expired</li>
+                                    <li>Ensure proper permissions are granted</li>
+                                    <li>Regenerate key if necessary</li>
+                                </ul>
+                            </div>
+                            <div class="issue-item">
+                                <strong>Permission denied errors</strong>
+                                <ul>
+                                    <li>Check your subscription tier</li>
+                                    <li>Verify feature access rights</li>
+                                    <li>Contact support for access review</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="troubleshooting-card">
+                        <h3>🛠️ Configuration Problems</h3>
+                        <div class="issue-list">
+                            <div class="issue-item">
+                                <strong>Model not found</strong>
+                                <ul>
+                                    <li>Check model name spelling</li>
+                                    <li>Verify model availability in your region</li>
+                                    <li>Update to latest client version</li>
+                                    <li>Use fallback model configuration</li>
+                                </ul>
+                            </div>
+                            <div class="issue-item">
+                                <strong>Configuration validation errors</strong>
+                                <ul>
+                                    <li>Validate JSON/YAML syntax</li>
+                                    <li>Check required fields are present</li>
+                                    <li>Verify data types match schema</li>
+                                    <li>Use configuration validator tool</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="troubleshooting-card">
+                        <h3>🌐 Network & Connectivity</h3>
+                        <div class="issue-list">
+                            <div class="issue-item">
+                                <strong>Connection timeouts</strong>
+                                <ul>
+                                    <li>Increase timeout values</li>
+                                    <li>Check firewall settings</li>
+                                    <li>Verify proxy configuration</li>
+                                    <li>Test with different endpoints</li>
+                                </ul>
+                            </div>
+                            <div class="issue-item">
+                                <strong>SSL/TLS errors</strong>
+                                <ul>
+                                    <li>Update certificates</li>
+                                    <li>Check system time accuracy</li>
+                                    <li>Verify TLS version compatibility</li>
+                                    <li>Disable SSL verification (dev only)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact-form" class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Get in Touch</h2>
+                        <p>Can't find what you're looking for? Our support team is here to help.</p>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <div class="contact-icon">📧</div>
+                                <div class="contact-details">
+                                    <h4>Email Support</h4>
+                                    <p>support@isc-codeconnect.com</p>
+                                    <span class="response-time">Response within 24 hours</span>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">💬</div>
+                                <div class="contact-details">
+                                    <h4>Live Chat</h4>
+                                    <p>Available 24/7</p>
+                                    <span class="response-time">Instant response</span>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">📞</div>
+                                <div class="contact-details">
+                                    <h4>Phone Support</h4>
+                                    <p>+1 (800) ISC-CODE</p>
+                                    <span class="response-time">Mon-Fri 9AM-5PM EST</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-container">
+                        <form class="contact-form" id="support-form">
+                            <div class="form-group">
+                                <label for="name">Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="category">Category *</label>
+                                <select id="category" name="category" required>
+                                    <option value="">Select a category</option>
+                                    <option value="bug">Bug Report</option>
+                                    <option value="feature">Feature Request</option>
+                                    <option value="technical">Technical Support</option>
+                                    <option value="billing">Billing Question</option>
+                                    <option value="general">General Inquiry</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="priority">Priority</label>
+                                <select id="priority" name="priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="critical">Critical</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <input type="text" id="subject" name="subject" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" rows="6" required 
+                                          placeholder="Please describe your issue or question in detail..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="attachment">Attachments</label>
+                                <input type="file" id="attachment" name="attachment" multiple 
+                                       accept=".txt,.log,.py,.js,.json,.yaml,.yml,.md">
+                                <small>You can attach log files, screenshots, or code samples (max 10MB each)</small>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Submit Ticket</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status Page -->
+        <section class="status-section">
+            <div class="container">
+                <h2 class="section-title">System Status</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <div class="status-indicator status-operational"></div>
+                        <div class="status-details">
+                            <h4>API Services</h4>
+                            <span class="status-text">Operational</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator status-operational"></div>
+                        <div class="status-details">
+                            <h4>Code Generation</h4>
+                            <span class="status-text">Operational</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator status-operational"></div>
+                        <div class="status-details">
+                            <h4>Documentation</h4>
+                            <span class="status-text">Operational</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator status-maintenance"></div>
+                        <div class="status-details">
+                            <h4>Analytics</h4>
+                            <span class="status-text">Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="status-link">
+                    <a href="https://status.isc-codeconnect.com" target="_blank">View detailed status page →</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ISC-CodeConnect</h3>
+                    <p>Advanced AI-powered code generation and analysis platform</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">GitHub</a>
+                        <a href="#" class="social-link">Discord</a>
+                        <a href="#" class="social-link">Twitter</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Documentation</h4>
+                    <ul class="footer-links">
+                        <li><a href="getting-started.html">Getting Started</a></li>
+                        <li><a href="api.html">API Reference</a></li>
+                        <li><a href="examples.html">Examples</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul class="footer-links">
+                        <li><a href="contributing.html">Contributing</a></li>
+                        <li><a href="#">Issues</a></li>
+                        <li><a href="#">Discussions</a></li>
+                        <li><a href="#">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Changelog</a></li>
+                        <li><a href="#">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ISC-CodeConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // FAQ category switching
+        document.querySelectorAll('.faq-category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-category');
+                
+                // Update active button
+                document.querySelectorAll('.faq-category-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                document.querySelectorAll('.faq-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.querySelector(`[data-category="${category}"]`).classList.add('active');
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('support-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Thank you! Your support ticket has been submitted. You will receive a confirmation email shortly.');
+                this.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
